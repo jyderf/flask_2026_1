@@ -1,0 +1,16 @@
+<h1>Dispositivos Multimedia</h1>
+
+{% for d in dispositivos %}
+    <h2>{{ d.nombre }} ({{ d.categoria }})</h2>
+    <p>Marca: {{ d.marca }}</p>
+    <p>Precio: ${{ d.precio }}</p>
+
+    <h4>Imágenes:</h4>
+    {% for img in d.imagenes %}
+        <p>{{ img.nombre_archivo }}</p>
+    {% else %}
+        <p>No hay imágenes</p>
+    {% endfor %}
+
+    <hr>
+{% endfor %}
