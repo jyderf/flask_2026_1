@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio | Municipios{% endblock %}
+
+{% block content %}
+  <div class="p-4 p-md-5 mb-4 rounded-3 bg-white border">
+    <div class="container-fluid py-2">
+      <h1 class="display-6 fw-semibold">Proyecto Municipios</h1>
+      <p class="text-muted mb-0">
+        Estructura MVC con buenas prácticas (factory, blueprints, config por .env),
+        MySQL (SQLAlchemy) y MongoDB (PyMongo).
+      </p>
+      <div class="d-flex gap-2 mt-3">
+        <a class="btn btn-primary" href="{{ url_for('main.municipios_list') }}">Ver municipios</a>
+        <a class="btn btn-outline-primary" href="{{ url_for('main.municipios_create') }}">Crear municipio</a>
+        <a class="btn btn-outline-secondary" href="{{ url_for('api.health_db') }}">Health DB</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center">
+        <h2 class="h5 mb-0">Últimos municipios (MySQL)</h2>
+        <span class="text-muted small">Total: {{ municipios|length }}</span>
+      </div>
+      <hr />
+      {% if municipios %}
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Departamento</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for m in municipios %}
+                <tr>
+                  <td class="text-muted">{{ m.id }}</td>
+                  <td class="fw-medium">{{ m.nombre }}</td>
+                  <td>{{ m.departamento }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-muted mb-0">Aún no hay registros. Crea el primero.</p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
+

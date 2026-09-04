@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Crear | Municipios{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+      <div class="mb-3">
+        <h1 class="h3 mb-1">Crear municipio</h1>
+        <p class="text-muted mb-0">Se guarda en MySQL y se audita en MongoDB.</p>
+      </div>
+
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <form method="post" autocomplete="off">
+            <div class="mb-3">
+              <label class="form-label">Nombre</label>
+              <input class="form-control" name="nombre" placeholder="Ej: Medellín" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Departamento</label>
+              <input class="form-control" name="departamento" placeholder="Ej: Antioquia" required />
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-primary" type="submit">Guardar</button>
+              <a class="btn btn-outline-secondary" href="{{ url_for('main.municipios_list') }}">Cancelar</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

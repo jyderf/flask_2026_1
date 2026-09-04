@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Listado | Municipios{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h1 class="h3 mb-1">Municipios</h1>
+      <p class="text-muted mb-0">Datos en MySQL.</p>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('main.municipios_create') }}">Crear</a>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-body">
+      {% if municipios %}
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th style="width: 90px;">ID</th>
+                <th>Nombre</th>
+                <th>Departamento</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for m in municipios %}
+                <tr>
+                  <td class="text-muted">{{ m.id }}</td>
+                  <td class="fw-semibold">{{ m.nombre }}</td>
+                  <td>{{ m.departamento }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-muted mb-0">No hay municipios aún.</p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
+
